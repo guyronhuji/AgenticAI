@@ -133,23 +133,30 @@ def run_eval(tasks, runner, grader, trials=1, name="eval", verbose=True,
 
 
 def plot_accuracy_vs_compute(summaries, path, x="mean_tokens"):
-    """One figure: accuracy and pass^k against compute, one point per config."""
+    """One figure: accuracy and pass^k against compute, one labelled point per configuration.
+    The configurations are categories, not a sequence, so the points are not joined by a line;
+    the vertical bar under each point runs down to pass^k (the gap is the inconsistency)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(6.5, 4.2))
-    xs = [s[x] for s in summaries]
-    ax.plot(xs, [100 * s["accuracy"] for s in summaries], "o-", label="accuracy (mean over trials)")
+    fig, ax = plt.subplots(figsize=(6.8, 4.4))
     kkey = [k for k in summaries[0] if k.startswith("pass^")][0]
-    ax.plot(xs, [100 * s[kkey] for s in summaries], "s--", label=f"{kkey} (all trials correct)")
-    for s, xv in zip(summaries, xs):
-        ax.annotate(s["config"], (xv, 100 * s["accuracy"]), textcoords="offset points", xytext=(5, 6), fontsize=8)
+    for i, s in enumerate(summaries):
+        xv, acc, pk = s[x], 100 * s["accuracy"], 100 * s[kkey]
+        ax.plot([xv, xv], [pk, acc], "-", color="0.55", lw=1.2, zorder=1)
+        ax.plot([xv], [acc], "o", color="#1f6f8b", ms=9, zorder=3, label="accuracy (mean over trials)" if i == 0 else None)
+        ax.plot([xv], [pk], "s", mfc="white", mec="#1f6f8b", ms=7, zorder=2, label=f"{kkey} (every trial correct)" if i == 0 else None)
+        ax.annotate(s["config"], (xv, acc), textcoords="offset points", xytext=(8, 7), fontsize=9)
     ax.set_xlabel(f"{x.replace('_', ' ')} per problem (compute)")
-    ax.set_ylabel("%")
+    ax.set_ylabel("% of problems")
+    ax.set_xlim(0, max(s[x] for s in summaries) * 1.25)
     ax.set_ylim(0, 105)
-    ax.set_title("Reliability is bought with compute")
-    ax.grid(alpha=0.3)
-    ax.legend(fontsize=8)
+    ax.set_title("Reliability is bought with compute: up is better, left is cheaper", fontsize=10, loc="left")
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.grid(alpha=0.25)
+    ax.legend(fontsize=8, loc="lower right", frameon=False)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
+    plt.close(fig)
     return path

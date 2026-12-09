@@ -1,0 +1,182 @@
+[
+ {
+  "id": "t01",
+  "tier": "compute",
+  "question": "What is 51875 * 75865?",
+  "answer": 3935496875
+ },
+ {
+  "id": "t02",
+  "tier": "compute",
+  "question": "What is the population standard deviation of [57, 15, 58, 39, 40, 36, 27, 51]? Round to 4 decimals.",
+  "answer": 13.8919
+ },
+ {
+  "id": "t03",
+  "tier": "compute",
+  "question": "What is the population standard deviation of [54, 47, 50, 50, 32, 49, 50, 38, 29, 16, 1, 40]? Round to 4 decimals.",
+  "answer": 15.4488
+ },
+ {
+  "id": "t04",
+  "tier": "compute",
+  "question": "What is 24514 * 47649?",
+  "answer": 1168067586
+ },
+ {
+  "id": "t05",
+  "tier": "compute",
+  "question": "What is 68937 * 11505?",
+  "answer": 793120185
+ },
+ {
+  "id": "t06",
+  "tier": "compute",
+  "question": "What is the population standard deviation of [44, 21, 14, 26, 17, 23, 60, 23, 52, 25, 48]? Round to 4 decimals.",
+  "answer": 15.0783
+ },
+ {
+  "id": "t07",
+  "tier": "setup",
+  "question": "A detector registers on average 2 background events per minute. What is the probability of observing at most 2 events in one minute? Round to 4 decimals.",
+  "answer": 0.6767
+ },
+ {
+  "id": "t08",
+  "tier": "setup",
+  "question": "An object is dropped from 45 m with g = 9.8 m/s^2. How many seconds does it take to fall the SECOND half of the distance? Round to 3 decimals.",
+  "answer": 0.888
+ },
+ {
+  "id": "t09",
+  "tier": "setup",
+  "question": "A detector registers on average 4 background events per minute. What is the probability of observing at most 1 events in one minute? Round to 4 decimals.",
+  "answer": 0.0916
+ },
+ {
+  "id": "t10",
+  "tier": "setup",
+  "question": "A 2.0 M stock is diluted by taking 10 mL and making it up to 250 mL. This dilution step is repeated 3 times in series. What is the final concentration in micromolar (uM)?",
+  "answer": 128.0
+ },
+ {
+  "id": "t11",
+  "tier": "setup",
+  "question": "A lab has 4 incubators. Each holds 8 trays of 24 samples. One incubator is half full, the others are full. A machine processes 4 samples in parallel and takes 3 minutes per batch. How many minutes of machine time are needed for all samples?",
+  "answer": 504
+ },
+ {
+  "id": "t12",
+  "tier": "setup",
+  "question": "A 10.0 M stock is diluted by taking 10 mL and making it up to 100 mL. This dilution step is repeated 2 times in series. What is the final concentration in micromolar (uM)?",
+  "answer": 100000.0
+ },
+ {
+  "id": "t13",
+  "tier": "setup",
+  "question": "A 10.0 M stock is diluted by taking 10 mL and making it up to 100 mL. This dilution step is repeated 3 times in series. What is the final concentration in micromolar (uM)?",
+  "answer": 10000.0
+ },
+ {
+  "id": "t14",
+  "tier": "setup",
+  "question": "A detector registers on average 5 background events per minute. What is the probability of observing at most 2 events in one minute? Round to 4 decimals.",
+  "answer": 0.1247
+ },
+ {
+  "id": "t15",
+  "tier": "units",
+  "question": "A car travels 200 miles in 2 hours 15 minutes. What is its average speed in kilometres per hour? Use 1 mile = 1.609344 km. Round to 1 decimal.",
+  "answer": 143.1
+ },
+ {
+  "id": "t16",
+  "tier": "units",
+  "question": "A car travels 200 miles in 2 hours 45 minutes. What is its average speed in kilometres per hour? Use 1 mile = 1.609344 km. Round to 1 decimal.",
+  "answer": 117.0
+ },
+ {
+  "id": "t17",
+  "tier": "units",
+  "question": "Seawater has density 1025 kg/m^3. What is the gauge pressure at a depth of 66 feet, in kilopascals? Use g = 9.81 m/s^2 and 1 ft = 0.3048 m. Round to 1 decimal.",
+  "answer": 202.3
+ },
+ {
+  "id": "t18",
+  "tier": "units",
+  "question": "A 500 g object moves at 1200 cm/s. What is its kinetic energy in joules? Round to 3 decimals.",
+  "answer": 36.0
+ },
+ {
+  "id": "t19",
+  "tier": "units",
+  "question": "A car travels 200 miles in 3 hours 45 minutes. What is its average speed in kilometres per hour? Use 1 mile = 1.609344 km. Round to 1 decimal.",
+  "answer": 85.8
+ },
+ {
+  "id": "t20",
+  "tier": "units",
+  "question": "Seawater has density 1025 kg/m^3. What is the gauge pressure at a depth of 99 feet, in kilopascals? Use g = 9.81 m/s^2 and 1 ft = 0.3048 m. Round to 1 decimal.",
+  "answer": 303.4
+ },
+ {
+  "id": "t21",
+  "tier": "lookup",
+  "question": "Note: the speed of light is 299792458 m/s. How many seconds does light take to travel 1 astronomical unit (149597870700 m)? Round to 2 decimals.",
+  "answer": 499.0
+ },
+ {
+  "id": "t22",
+  "tier": "lookup",
+  "question": "Note: 1 electronvolt is 1.602176634e-19 J. What is the energy in joules of a 2.5 MeV gamma ray? Give the answer in scientific notation with 4 significant figures.",
+  "answer": 4.0054416e-13
+ },
+ {
+  "id": "t23",
+  "tier": "lookup",
+  "question": "Note: Avogadro's number is 6.02214076e23 per mole. How many molecules are in 0.25 mol of water? Give the answer in scientific notation with 4 significant figures.",
+  "answer": 1.5055352e+23
+ },
+ {
+  "id": "t24",
+  "tier": "lookup",
+  "question": "Note: the Boltzmann constant is 1.380649e-23 J/K. What is kT in electronvolts at 300 K, using 1 eV = 1.602176634e-19 J? Round to 4 decimals.",
+  "answer": 0.0259
+ },
+ {
+  "id": "t25",
+  "tier": "lookup",
+  "question": "Note: the half-life of carbon-14 is 5730 years. A sample has 23% of its original carbon-14. How old is it in years? Round to the nearest year.",
+  "answer": 12149
+ },
+ {
+  "id": "t26",
+  "tier": "distractor",
+  "question": "In a titration, 25.0 mL of 0.15 M NaOH neutralises a sample of HCl of concentration 0.2 M. The burette was read at 23 C and the indicator was phenolphthalein (3 drops). What volume of the HCl sample, in mL, was titrated? Round to 2 decimals.",
+  "answer": 18.75
+ },
+ {
+  "id": "t27",
+  "tier": "distractor",
+  "question": "A field trip covers 240 km at an average driving speed of 60 km/h, with 3 stops of 20 minutes each. The van has 9 seats and the fuel costs 1.8 per litre. What is the total trip time in hours? Round to 2 decimals.",
+  "answer": 5.0
+ },
+ {
+  "id": "t28",
+  "tier": "distractor",
+  "question": "A detector counts 900 events in 600 s with the source present and 600 events in 600 s with the source removed. The detector is 23 cm from the source and was calibrated 9 days ago. What is the net source count rate in counts per second? Round to 3 decimals.",
+  "answer": 0.5
+ },
+ {
+  "id": "t29",
+  "tier": "distractor",
+  "question": "A field trip covers 180 km at an average driving speed of 80 km/h, with 3 stops of 20 minutes each. The van has 9 seats and the fuel costs 2.1 per litre. What is the total trip time in hours? Round to 2 decimals.",
+  "answer": 3.25
+ },
+ {
+  "id": "t30",
+  "tier": "distractor",
+  "question": "A field trip covers 360 km at an average driving speed of 90 km/h, with 2 stops of 20 minutes each. The van has 9 seats and the fuel costs 2.1 per litre. What is the total trip time in hours? Round to 2 decimals.",
+  "answer": 4.67
+ }
+]

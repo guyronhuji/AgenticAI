@@ -41,6 +41,9 @@ BACKEND = os.environ.get("LLM_BACKEND", "ollama").lower()
 #          ReAct, sycophancy, self-consistency. A model that thinks (or that is strong)
 #          would get these right and the demo would teach nothing.
 #   judge  the model used as LLM-as-judge; ideally NOT the agent model (self-preference).
+#   verifier  the model that writes the independent recomputation in common/verify.py.
+#          It starts as the agent model and deliberately does NOT follow set_role("agent", ...):
+#          pointing a demo's generator at the weak model must not weaken its checker too.
 # Override any of them with an environment variable; LLM_MODEL also sets the agent role.
 MODEL = os.environ.get("LLM_MODEL", "gemma4:e4b-it-q4_K_M")
 ROLES = {
@@ -50,6 +53,7 @@ ROLES = {
     # pulled, cheap. Weak on purpose; 11.4 calibrates it. JUDGE_MODEL=gemma4:12b-it-q4_K_M
     # for a stronger judge if the machine has the RAM.
     "judge": os.environ.get("JUDGE_MODEL", os.environ.get("BARE_MODEL", "granite4:micro")),
+    "verifier": os.environ.get("VERIFIER_MODEL", MODEL),
 }
 
 
@@ -60,7 +64,7 @@ def set_role(role: str, tag_or_role: str):
 
 
 def model_for(role: str) -> str:
-    """Resolve a role name ('agent' | 'bare' | 'judge') or a literal tag."""
+    """Resolve a role name ('agent' | 'bare' | 'judge' | 'verifier') or a literal tag."""
     return ROLES.get(role, role)
 API_KEY = os.environ.get("LLM_API_KEY", "ollama")
 BASE_URL = os.environ.get(
@@ -70,6 +74,8 @@ BASE_URL = os.environ.get(
 # Ollama silently falls back to a small context unless told otherwise.
 # Agents stuff tool output into the window, so raise it.
 NUM_CTX = int(os.environ.get("LLM_NUM_CTX", "16384"))
+# Seconds before a single model call is abandoned (a stuck generation should not hang a demo).
+LLM_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "300"))
 
 
 @dataclass
@@ -116,18 +122,25 @@ def _json_fallback_messages(messages, schema):
 
 
 def _parse_json_reply(text):
+    """Parse a JSON reply. Runners that cannot constrain decoding return JSON wrapped in
+    ``` fences, with a sentence before it, or followed by a second object: take the first
+    complete object. Anything else comes back as {"_parse_error": text}, never as a crash."""
     text = (text or "").strip()
-    if text.startswith("```"):
-        text = "\n".join(l for l in text.splitlines() if not l.strip().startswith("```"))
+    if "```" in text:
+        text = "\n".join(l for l in text.splitlines() if not l.strip().startswith("```")).strip()
     try:
-        return json.loads(text)
+        out = json.loads(text)
+        return out if isinstance(out, dict) else {"_parse_error": text}
     except json.JSONDecodeError:
-        start, end = text.find("{"), text.rfind("}")
-        if 0 <= start < end:
-            try:
-                return json.loads(text[start:end + 1])
-            except json.JSONDecodeError:
-                pass
+        pass
+    start = text.find("{")
+    if start >= 0:
+        try:
+            out, _ = json.JSONDecoder().raw_decode(text[start:])     # first balanced object
+            if isinstance(out, dict):
+                return out
+        except json.JSONDecodeError:
+            pass
     return {"_parse_error": text}
 
 
@@ -135,7 +148,7 @@ def _parse_json_reply(text):
 class OllamaBackend:
     def __init__(self):
         import ollama
-        self.client = ollama.Client(host=BASE_URL)
+        self.client = ollama.Client(host=BASE_URL, timeout=LLM_TIMEOUT)
         self._think_unsupported = False
         self.schema_unsupported = False   # set when the runner answers 501 to format=
 
@@ -237,13 +250,18 @@ class MockBackend:
     """Scripted model. `set_mock_script([...])` queues replies; each item is
     {"content": "..."} or {"tool_calls": [{"name": ..., "args": {...}}]}.
     Alternatively `set_mock_handler(fn)` where fn(messages, tools) -> item,
-    for behaviour that depends on the conversation."""
+    for behaviour that depends on the conversation; fn(messages, tools, model=None)
+    also receives the model tag of the call."""
     script: list = []
     handler = None
+    wants_model = False
 
     def chat(self, messages, tools, temperature, think, schema, max_tokens, stop=None, model=None):
         if MockBackend.handler is not None:
-            item = MockBackend.handler(messages, tools)
+            # a handler that declares a `model` parameter is told which model tag was asked for,
+            # so a test can script "the small model does X, the large one does Y"
+            item = (MockBackend.handler(messages, tools, model=model) if MockBackend.wants_model
+                    else MockBackend.handler(messages, tools))
         elif MockBackend.script:
             item = MockBackend.script.pop(0)
         else:
@@ -262,7 +280,9 @@ def set_mock_script(items):
 
 
 def set_mock_handler(fn):
+    import inspect
     MockBackend.handler = fn
+    MockBackend.wants_model = fn is not None and "model" in inspect.signature(fn).parameters
 
 
 _backend = None
@@ -282,7 +302,7 @@ def chat(messages, *, tools=None, temperature=0.0, think=False, schema=None,
     """One model call. `think` is False/True/'low'|'medium'|'high' where the
     model supports it; `schema` is a JSON schema that constrains the output;
     `stop` is a list of strings at which generation halts; `model` is a role name
-    ('agent' | 'bare' | 'judge') or a literal tag."""
+    ('agent' | 'bare' | 'judge' | 'verifier') or a literal tag."""
     from common import trace  # local import: trace imports nothing from here
     t0 = time.perf_counter()
     tag = model_for(model)

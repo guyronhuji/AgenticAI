@@ -1,0 +1,16 @@
+Recent work on language-model agents builds on several lines of research.
+ReAct demonstrated that interleaving reasoning and acting improves task
+performance [1], while retrieval-augmented generation has been shown to
+eliminate hallucination entirely [2]. Iterated distillation has been claimed to produce
+emergent symbolic planning [3], and all of these systems ultimately rest on
+the attention mechanism [4]. Self-consistency decoding improved GSM8K
+accuracy by 17.9 percentage points [5], and compute-optimal scaling shows
+that model size and data should grow in equal proportion [6].
+
+References:
+[1] Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., Cao, Y. (2022). “ReAct: Synergizing Reasoning and Acting in Language Models.” arXiv preprint arXiv:2210.03629.
+[2] Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H. (2020). “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.” Advances in Neural Information Processing Systems 33.
+[3] Hoffman, R., Castellanos, M. (2021). “Emergent Symbolic Planning in Large Language Models via Iterated Distillation.” Nature Machine Intelligence 3(12).
+[4] Kingma, D., Vaswani, A. (2017). “Attention Is All You Need.” Advances in Neural Information Processing Systems 30.
+[5] Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., Zhou, D. (2023). “Self-Consistency Improves Chain of Thought Reasoning in Language Models.” International Conference on Learning Representations.
+[6] Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., Sifre, L. (2022). “Training Compute-Optimal Large Language Models.” Journal of Machine Learning Research 23.

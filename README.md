@@ -16,6 +16,7 @@ git pull          # later, to update
 | `slides/` | Lecture decks (PDF and PowerPoint) |
 | `common/` | Shared building blocks used by every week: LLM client, agent loop, tools, sandbox, retrieval, tracing, verifiers |
 | `week10/` | Week 10 demos and exercises |
+| `week11/` | Week 11 demos, the citation-verifier lab and the exercise |
 
 ## Setup
 
@@ -76,3 +77,20 @@ or watch it live with `uv run python common/trace_viewer.py` (browser, http://lo
 | Week 10 exercise | `week10/09_Front_Desk_Exercise.docx`, `week10/09_front_desk_skeleton.py` | The Front Desk: build a router in front of two specialists. Read the Word sheet, fill in the four TODOs in the skeleton. Practice, not handed in |
 
 Note: `common/sandbox.py` with `SANDBOX=subprocess` is a teaching sandbox. It guards against accidents, not adversaries.
+
+## Week 11: lesson segment to code
+
+Get the notebook dependencies once: `uv sync --extra notebook`.
+
+| Segment | File | What it shows |
+|---|---|---|
+| 11.1 How agents fail | `week11/01_sycophancy_demo.py` | One false claim asked with four doses of social pressure |
+| 11.2 Test-time compute | `week11/02_self_consistency.py` | Greedy, a vote of five, and thinking, with token costs; prints your p |
+| 11.1 to 11.5 | `week11/02a_reliability_math.ipynb` | Notebook: compounding, voting, correlated errors, pass@k and pass^k, the verifier loop. No model needed |
+| 11.3 to 11.4 Verifiers | `week11/03_verifier_loop.py` | Generator, programmatic verifier, feedback loop; then a model judge (`--bare`, `--sabotage`) |
+| 11.4 Judge calibration | `week11/06_judge_calibration.py --n 10` | How often a model judge accepts a wrong answer; verbosity and position bias |
+| 11.5 Evals | `week11/05_reliability_study.py --sample 5 --trials 1` | Four configurations on one test set; accuracy against tokens; output in `week11/results/` |
+| 11.6 Lab | `week11/04_citation_verifier_skeleton.py` | Your lab skeleton: five TODOs (`04_citation_verifier.py` is the reference solution; `--offline`, `--file my_refs.txt`) |
+| 11.7 Security | `week11/07_prompt_injection.py --repeat 5` | A poisoned document against three agents; a hijack rate (`--bare`) |
+| 11.8 Sub-agents | `week11/08_orchestrator.py` | One agent with two tools against an orchestrator with workers; calls, tokens, largest prompt |
+| Week 11 exercise | `week11/Week11_Exercise.docx` | Four numbered steps, about 90 minutes. Practice, not handed in. The Week 12 project-spec template is on the last page |

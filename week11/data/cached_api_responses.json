@@ -1,0 +1,104 @@
+{
+ "ReAct: Synergizing Reasoning and Acting in Language Models": [
+  {
+   "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "authors": [
+    "Yao",
+    "Zhao",
+    "Yu",
+    "Du",
+    "Shafran",
+    "Narasimhan",
+    "Cao"
+   ],
+   "source": "arxiv",
+   "id": "2210.03629"
+  }
+ ],
+ "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks": [
+  {
+   "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "authors": [
+    "Lewis",
+    "Perez",
+    "Piktus",
+    "Petroni",
+    "Karpukhin",
+    "Goyal",
+    "Küttler",
+    "Lewis",
+    "Yih",
+    "Rocktäschel",
+    "Riedel",
+    "Kiela"
+   ],
+   "source": "arxiv",
+   "id": "2005.11401"
+  }
+ ],
+ "Attention Is All You Need": [
+  {
+   "title": "Attention Is All You Need",
+   "authors": [
+    "Vaswani",
+    "Shazeer",
+    "Parmar",
+    "Uszkoreit",
+    "Jones",
+    "Gomez",
+    "Kaiser",
+    "Polosukhin"
+   ],
+   "source": "arxiv",
+   "id": "1706.03762"
+  }
+ ],
+ "Self-Consistency Improves Chain of Thought Reasoning in Language Models": [
+  {
+   "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+   "authors": [
+    "Wang",
+    "Wei",
+    "Schuurmans",
+    "Le",
+    "Chi",
+    "Narang",
+    "Chowdhery",
+    "Zhou"
+   ],
+   "source": "arxiv",
+   "id": "2203.11171"
+  }
+ ],
+ "Training Compute-Optimal Large Language Models": [
+  {
+   "title": "Training Compute-Optimal Large Language Models",
+   "authors": [
+    "Hoffmann",
+    "Borgeaud",
+    "Mensch",
+    "Buchatskaya",
+    "Cai",
+    "Rutherford",
+    "de Las Casas",
+    "Hendricks",
+    "Welbl",
+    "Clark",
+    "Hennigan",
+    "Noland",
+    "Millican",
+    "van den Driessche",
+    "Damoc",
+    "Guy",
+    "Osindero",
+    "Simonyan",
+    "Elsen",
+    "Rae",
+    "Vinyals",
+    "Sifre"
+   ],
+   "source": "arxiv",
+   "id": "2203.15556"
+  }
+ ]
+}
